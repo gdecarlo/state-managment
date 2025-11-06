@@ -1,11 +1,11 @@
 <template>
   <aside class="sidebar-left">
-    {{ store.doubleCount }}
+    <button v-if="authStore.isAuthenticated">Comprar</button>
   </aside>
 </template>
 
 <script setup>
-import { useCounterStore } from '../stores/counterStore';
+  import { useAuthStore } from '../stores/useAuthStore';
+  const authStore = useAuthStore();
 
-const store = useCounterStore()
 </script>

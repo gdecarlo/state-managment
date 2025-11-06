@@ -1,11 +1,17 @@
 <template>
    <main>
-      <button class="btn" @click="store.increment">Incrementar</button>
+      <button class="btn" @click="handleLogin">Login</button>
    </main>
 </template>
 
 <script setup>
-import { useCounterStore } from '../stores/counterStore';
+import { useAuthStore } from '../stores/useAuthStore';
 
-const store = useCounterStore()
+const authStore = useAuthStore();
+const { login} = authStore;
+
+function handleLogin() {
+   login({ id: 1, name: 'John Doe' });
+}
+
 </script>

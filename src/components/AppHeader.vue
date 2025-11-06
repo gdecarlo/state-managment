@@ -1,11 +1,15 @@
 <template>
     <header>
-        El contador vale {{ store.count }}
+       {{ isAuthenticated ? `Welcome, ${userName}` : 'Please log in' }}
+       <button v-if="isAuthenticated" @click="authStore.logout">Logout</button>
     </header>
 </template>
 
 <script setup>
-import { useCounterStore } from '../stores/counterStore';
+import { storeToRefs } from 'pinia';
+import { useAuthStore } from '../stores/useAuthStore';
 
-const store = useCounterStore()
+const authStore = useAuthStore();
+const { isAuthenticated, userName } = storeToRefs(authStore);
+
 </script>
